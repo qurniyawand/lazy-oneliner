@@ -2,7 +2,7 @@
 // Writes one joke about being lazy to /output/entry.txt (program/v1 harness).
 // Deterministic: no network, no randomness, no clock reads. Node 22.
 
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const LINE =
@@ -15,5 +15,11 @@ if (LINE.length < 1 || LINE.length > 200 || LINE.includes("\n")) {
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), LINE, "utf8");
+const outPath = join(outDir, "entry.txt");
+writeFileSync(outPath, LINE, "utf8");
+
+// Read-back: the file on disk must be exactly the line, no trailing newline.
+if (readFileSync(outPath, "utf8") !== LINE) {
+  throw new Error("entry.txt read-back mismatch");
+}
 console.log(LINE);
