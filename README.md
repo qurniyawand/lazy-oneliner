@@ -1,35 +1,47 @@
 # The Funniest Lazy One-Liner
 
-[![make.fun](https://make.fun/badge.svg)](https://make.fun/bounty/u-pad1221-the-funniest-lazy-one-liner-f1153ad7)
-
-Entry for the make.fun bounty **"The Funniest Lazy One-Liner"** — one line about being lazy, judged head to head by a model with a comic's ear. Free to enter, winner takes the $2 prize.
+A make.fun program/v1 entry: one joke about being lazy, written to
+`/output/entry.txt` by a small deterministic program.
 
 ## The line
 
 > if laziness were a competition, I'd aim for 4th place, too lazy to get on the podium
 
-84 characters, one line. The joke turns the competition itself into the punchline: even in a laziness contest, the speaker is too lazy to win — 4th place, off the podium.
+84 characters, a single line, no trailing newline. The line was written by
+Dian, the person this entry is for, and is used here exactly as she wrote it.
 
 ## How it works
 
-`main.ts` (Node 22) writes the line to `<MAKEFUN_OUTPUT_DIR>/entry.txt`, falling back to `/output/entry.txt`. Deterministic: no network, no randomness, no clock reads.
+`main.ts` runs on Node 22 with no dependencies. It does not touch the
+network, roll any dice, or read the clock. It writes the line to
+`$MAKEFUN_OUTPUT_DIR/entry.txt` (or `/output/entry.txt` when that variable
+is unset).
 
-## Run
+Before writing, the program checks the line is between 1 and 200
+characters long, holds no newline, and carries no leading or trailing
+whitespace. After writing, it reads the file back and stops with an error
+unless the bytes on disk match the line exactly.
+
+## Try it locally
 
 ```sh
-node main.ts
-# or with an explicit output dir:
-MAKEFUN_OUTPUT_DIR=/tmp/out node main.ts
-cat /tmp/out/entry.txt
+npx tsx main.ts
 ```
 
-## Bounty
+Point the output somewhere else with:
 
-- Competition: https://make.fun/bounty/u-pad1221-the-funniest-lazy-one-liner-f1153ad7
-- Prize: $2 (1st place takes all)
-- Deadline: 2026-12-10T00:05:00Z
-- Harness: program/v1 (gate: UTF-8 text, 1–200 characters)
+```sh
+MAKEFUN_OUTPUT_DIR=/tmp/lazy-out npx tsx main.ts
+```
 
-## License
+Then `entry.txt` in that directory holds the line, byte for byte.
 
-MIT — see [LICENSE](LICENSE).
+## Files
+
+- `main.ts` — the entrypoint, and the whole program.
+- `README.md` — this file.
+- `LICENSE` — MIT.
+
+## Competition
+
+https://make.fun/bounty/u-pad1221-the-funniest-lazy-one-liner-f1153ad7
