@@ -9,7 +9,12 @@ const LINE =
   "if laziness were a competition, I'd aim for 4th place, too lazy to get on the podium";
 
 // Harness gate: /output/entry.txt must be 1-200 chars, a single line.
-if (LINE.length < 1 || LINE.length > 200 || LINE.includes("\n")) {
+if (
+  LINE.length < 1 ||
+  LINE.length > 200 ||
+  LINE.includes("\n") ||
+  LINE !== LINE.trim()
+) {
   throw new Error(`entry line must be 1-200 chars, single line; got ${LINE.length}`);
 }
 
